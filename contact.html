@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Edukate - Contact</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="top-bar">
+  <div class="left">
+    <small><i class="fa fa-phone-alt"></i> +012 345 6789</small>
+    <small class="separator">|</small>
+    <small><i class="fa fa-envelope"></i> edukate@gmail.com</small>
+  </div>
+  <div class="right">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+  </div>
+</div>
+
+<div class="main-container">
+  <header>
+    <img src="hai.png" alt="Edukate Logo">
+  </header>
+  <form id="contactForm" method="POST">
+   
+  <script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const formData = new FormData(this);
+
+  fetch("{% url 'contact' %}", {
+    method: "POST",
+    headers: {
+      "X-CSRFToken": formData.get("csrfmiddlewaretoken"),
+    },
+    body: formData,
+  })
+  </script>
+
+ 
+</form>
+  <nav>
+    <a href="index.html" target="_self">Home</a>
+    <a href="courses.html" target="_self">Courses</a>
+    <a href="about.html" target="_self">About Us</a>
+    <a href="contact.html" target="_self">Contact</a>
+    <a href="register.html">Register</a>
+  </nav>
+  <!-- Contact Section -->
+<section class="contact-section">
+  <div class="contact-wrapper">
+    <!-- LEFT: Contact Details -->
+    <div class="contact-details">
+      <h2>Get in Touch with Edukate</h2>
+      <p>We’d love to hear from you...</p>
+
+      <div class="contact-info-block">
+        <i class="fa fa-map-marker-alt"></i>
+        <div>
+          <strong>Address:</strong><br>
+          123 Church Street,<br> Gomti Nagar, Lucknow, India
+        </div>
+      </div>
+
+      <div class="contact-info-block">
+        <i class="fa fa-envelope"></i>
+        <div>
+          <strong>Email:</strong><br>
+          <a href="mailto:edukate@gmail.com">edukate@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-info-block">
+        <i class="fa fa-phone"></i>
+        <div>
+          <strong>Phone:</strong><br>
+          <a href="tel:+0123456789">+012 345 6789</a><br>
+          <small>Mon–Sat | 9 AM – 6 PM</small>
+        </div>
+      </div>
+
+      <div class="contact-info-block">
+        <i class="fa fa-clock"></i>
+        <div>
+          <strong>Working Hours:</strong><br>
+          Monday – Saturday: 9:00 AM to 6:00 PM<br>
+          Sunday: Closed
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h2>Send Us a Message :</h2>
+      <form method="post">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <textarea name="message" placeholder="Queries" rows="4" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</script>
+  </form>
+</section>
+   </section>
+  <footer>
+    <p>Contact us at: contact@edukate.com | &copy; 2025 Edukate</p>
+  </footer>
+</div>
+</body>
+</html>

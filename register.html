@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edukate - Register</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .register-form {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 30px;
+      background: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+
+    .register-form h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .register-form input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    .register-form button {
+      width: 100%;
+      padding: 10px;
+      background: #00b894;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .register-form button:hover {
+      background: #019875;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="main-container">
+  <header>
+    <img src="hai.png" alt="Edukate Logo">
+  </header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#courses">Courses</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="register.html">Register</a>
+  </nav>
+
+  <div class="register-form">
+    <h2>Register to Edukate</h2>
+    <form id="regForm" onsubmit="return validateForm()">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <input type="password" id="confirm" placeholder="Confirm Password" required />
+      <p class="error" id="error-msg"></p>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>Contact us at: contact@edukate.com | &copy; 2025 Edukate</p>
+  </footer>
+</div>
+
+<!-- JavaScript Validation -->
+<script>
+  function validateForm() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const pass = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
+  const errorMsg = document.getElementById("error-msg");
+
+  if (!name || !email || !pass || !confirm) {
+    errorMsg.textContent = "Please fill in all fields.";
+    return false;
+  }
+
+  if (pass.length < 6) {
+    errorMsg.textContent = "Password must be at least 6 characters long.";
+    return false;
+  }
+
+  if (pass !== confirm) {
+    errorMsg.textContent = "Passwords do not match.";
+    return false;
+  }
+
+  alert("Registration successful!");
+  return true;
+}
